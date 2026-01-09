@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ironwood General Contracting | Residential & Commercial</title>
+    <meta name="description" content="Professional general contractor services. Remodeling, renovations, and new construction. Licensed and insured.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    /* Slate 900 */
+                            primary: '#1e293b', /* Slate 800 */
+                            accent: '#f59e0b',  /* Amber 500 */
+                            light: '#f8fafc',   /* Slate 50 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for things Tailwind is too verbose for */
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .service-card:hover .icon-box {
+            background-color: #f59e0b;
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased bg-brand-light">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fa-solid fa-helmet-safety text-brand-accent text-3xl"></i>
+                    <span class="font-heading text-2xl font-bold text-brand-dark uppercase tracking-wide">Ironwood</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-brand-primary hover:text-brand-accent font-medium transition">Home</a>
+                    <a href="#services" class="text-brand-primary hover:text-brand-accent font-medium transition">Services</a>
+                    <a href="#about" class="text-brand-primary hover:text-brand-accent font-medium transition">About</a>
+                    <a href="#projects" class="text-brand-primary hover:text-brand-accent font-medium transition">Projects</a>
+                    <a href="#contact" class="bg-brand-accent hover:bg-amber-600 text-white px-5 py-2.5 rounded-md font-bold transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Get a Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-primary hover:text-brand-accent focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-brand-accent hover:bg-gray-50 rounded-md border-b border-gray-100">Home</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-brand-accent hover:bg-gray-50 rounded-md border-b border-gray-100">Services</a>
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-brand-accent hover:bg-gray-50 rounded-md border-b border-gray-100">About</a>
+                <a href="#projects" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-brand-accent hover:bg-gray-50 rounded-md border-b border-gray-100">Projects</a>
+                <a href="#contact" class="block mt-4 text-center bg-brand-accent text-white px-3 py-3 rounded-md font-bold text-lg shadow-md">Get Free Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen min-h-[600px] flex items-center justify-center hero-bg">
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <div class="inline-block bg-brand-accent/90 text-white px-3 py-1 mb-4 rounded-sm font-bold text-sm tracking-widest uppercase animate-pulse">
+                Licensed & Insured
+            </div>
+            <h1 class="font-heading text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                Building Your Vision <br> <span class="text-brand-accent">With Precision</span>
+            </h1>
+            <p class="text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Top-rated general contracting for residential renovations, kitchen remodels, and commercial construction. We build it right, the first time.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="bg-brand-accent hover:bg-amber-600 text-white text-lg px-8 py-4 rounded-md font-bold transition shadow-lg transform hover:scale-105">
+                    Start Your Project
+                </a>
+                <a href="#projects" class="bg-transparent border-2 border-white hover:bg-white hover:text-brand-dark text-white text-lg px-8 py-4 rounded-md font-bold transition">
+                    View Our Work
+                </a>
+            </div>
+            
+            <!-- Trust Signals -->
+            <div class="mt-12 flex justify-center gap-8 text-white/80">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-star text-brand-accent"></i>
+                    <span class="font-medium">5-Star Rated</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-certificate text-brand-accent"></i>
+                    <span class="font-medium">15+ Years Exp</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <a href="#services" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/70 hover:text-brand-accent transition animate-bounce">
+            <i class="fa-solid fa-chevron-down text-3xl"></i>
+        </a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-accent font-bold tracking-wider uppercase mb-2">Our Expertise</h2>
+                <h3 class="font-heading text-4xl font-bold text-brand-dark">Comprehensive Construction Services</h3>
+                <div class="w-24 h-1 bg-brand-accent mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-slate-50 p-8 rounded-xl shadow-sm hover:shadow-xl transition duration-300 border border-slate-100 group cursor-pointer">
+                    <div class="icon-box w-14 h-14 bg-white text-brand-accent rounded-full flex items-center justify-center text-2xl shadow-md mb-6 transition duration-300 border border-slate-100">
+                        <i class="fa-solid fa-hammer"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-dark mb-3">Renovations & Remodels</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">Complete home makeovers, from structural changes to cosmetic updates. We breathe new life into your space.</p>
+                    <a href="#contact" class="text-brand-accent font-semibold group-hover:underline flex items-center gap-1">Get Quote <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-slate-50 p-8 rounded-xl shadow-sm hover:shadow-xl transition duration-300 border border-slate-100 group cursor-pointer">
+                    <div class="icon-box w-14 h-14 bg-white text-brand-accent rounded-full flex items-center justify-center text-2xl shadow-md mb-6 transition duration-300 border border-slate-100">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-dark mb-3">Kitchens & Bathrooms</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">High-end cabinetry, countertops, tile work, and fixture installation designed for functionality and style.</p>
+                    <a href="#contact" class="text-brand-accent font-semibold group-hover:underline flex items-center gap-1">Get Quote <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-slate-50 p-8 rounded-xl shadow-sm hover:shadow-xl transition duration-300 border border-slate-100 group cursor-pointer">
+                    <div class="icon-box w-14 h-14 bg-white text-brand-accent rounded-full flex items-center justify-center text-2xl shadow-md mb-6 transition duration-300 border border-slate-100">
+                        <i class="fa-solid fa-house-chimney-crack"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-dark mb-3">Additions & Extensions</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">Expand your living space with seamless room additions, sunrooms, or second-story expansions.</p>
+                    <a href="#contact" class="text-brand-accent font-semibold group-hover:underline flex items-center gap-1">Get Quote <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-slate-50 p-8 rounded-xl shadow-sm hover:shadow-xl transition duration-300 border border-slate-100 group cursor-pointer">
+                    <div class="icon-box w-14 h-14 bg-white text-brand-accent rounded-full flex items-center justify-center text-2xl shadow-md mb-6 transition duration-300 border border-slate-100">
+                        <i class="fa-solid fa-trowel-bricks"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-dark mb-3">Masonry & Concrete</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">Driveways, patios, retaining walls, and custom stonework built to last generations.</p>
+                    <a href="#contact" class="text-brand-accent font-semibold group-hover:underline flex items-center gap-1">Get Quote <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-slate-50 p-8 rounded-xl shadow-sm hover:shadow-xl transition duration-300 border border-slate-100 group cursor-pointer">
+                    <div class="icon-box w-14 h-14 bg-white text-brand-accent rounded-full flex items-center justify-center text-2xl shadow-md mb-6 transition duration-300 border border-slate-100">
+                        <i class="fa-solid fa-brush"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-dark mb-3">Painting & Finishing</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">Interior and exterior painting, drywall repair, and fine carpentry finishing touches.</p>
+                    <a href="#contact" class="text-brand-accent font-semibold group-hover:underline flex items-center gap-1">Get Quote <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-slate-50 p-8 rounded-xl shadow-sm hover:shadow-xl transition duration-300 border border-slate-100 group cursor-pointer">
+                    <div class="icon-box w-14 h-14 bg-white text-brand-accent rounded-full flex items-center justify-center text-2xl shadow-md mb-6 transition duration-300 border border-slate-100">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h4 class="font-heading text-xl font-bold text-brand-dark mb-3">Commercial Build-Outs</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">Office renovations, retail space preparation, and tenant improvements delivered on schedule.</p>
+                    <a href="#contact" class="text-brand-accent font-semibold group-hover:underline flex items-center gap-1">Get Quote <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / About -->
+    <section id="about" class="py-20 bg-brand-primary text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-brand-accent font-bold tracking-wider uppercase mb-2">Why Ironwood?</h2>
+                    <h3 class="font-heading text-4xl font-bold mb-6">We Don't Just Build Structures, We Build Trust.</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        With over 15 years of experience in the general contracting industry, Ironwood has established a reputation for reliability, transparency, and superior craftsmanship.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-brand-accent mt-1"></i>
+                            <div>
+                                <strong class="block text-white">Fully Licensed & Insured</strong>
+                                <span class="text-sm text-gray-400">Complete liability and worker's comp coverage for your peace of mind.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-brand-accent mt-1"></i>
+                            <div>
+                                <strong class="block text-white">On-Time & On-Budget</strong>
+                                <span class="text-sm text-gray-400">Detailed estimates and strict project management schedules.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-brand-accent mt-1"></i>
+                            <div>
+                                <strong class="block text-white">Quality Materials Guarantee</strong>
+                                <span class="text-sm text-gray-400">We partner with top suppliers to ensure durability and aesthetic appeal.</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="inline-block bg-white text-brand-primary hover:bg-gray-100 font-bold px-6 py-3 rounded-md transition">Meet The Team</a>
+                </div>
+                <div class="relative">
+                    <img src="about.jpeg" alt="Contractor at work" class="rounded-lg shadow-2xl border-4 border-white/10">
+                    <div class="absolute -bottom-6 -left-6 bg-brand-accent p-6 rounded-lg shadow-xl hidden md:block">
+                        <p class="text-3xl font-heading font-bold text-white mb-1">150+</p>
+                        <p class="text-white/90 font-medium">Projects Completed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Projects (Gallery) -->
+    <section id="projects" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-accent font-bold tracking-wider uppercase mb-2">Our Portfolio</h2>
+                <h3 class="font-heading text-4xl font-bold text-brand-dark">Recent Quality Work</h3>
+                <div class="w-24 h-1 bg-brand-accent mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg h-72 cursor-pointer">
+                    <img src="kitchen.jpg" alt="Modern Kitchen" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-bold text-xl">Modern Kitchen Remodel</h4>
+                        <p class="text-brand-accent text-sm">Residential</p>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg h-72 cursor-pointer">
+                    <img src="spa.jpg" alt="Luxury Bathroom" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-bold text-xl">Spa-Like Master Bath</h4>
+                        <p class="text-brand-accent text-sm">Renovation</p>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg h-72 cursor-pointer">
+                    <img src="outdoor.jpg" alt="Deck Construction" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-bold text-xl">Outdoor Living Space</h4>
+                        <p class="text-brand-accent text-sm">Deck & Patio</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="inline-flex items-center gap-2 text-brand-primary font-bold hover:text-brand-accent transition">
+                    See All Projects <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 bg-white border-y border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <i class="fa-solid fa-quote-left text-5xl text-gray-200 mb-6"></i>
+            <h2 class="font-heading text-3xl font-bold text-brand-dark mb-12">What Our Clients Say</h2>
+            
+            <div class="relative bg-white p-8 md:p-12 rounded-2xl shadow-xl border border-gray-50">
+                <p class="text-xl text-gray-600 italic mb-6 leading-relaxed">
+                    "We hired Ironwood for a complete basement finishing project. The team was professional, clean, and finished two weeks ahead of schedule. The attention to detail on the custom shelving was incredible. Highly recommended!"
+                </p>
+                <div class="flex items-center justify-center gap-4">
+                    <div class="w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center text-white font-bold text-xl">SJ</div>
+                    <div class="text-left">
+                        <p class="font-bold text-brand-dark">Sarah Jenkins</p>
+                        <p class="text-sm text-gray-500">Homeowner, Springfield</p>
+                    </div>
+                    <div class="flex text-brand-accent ml-auto">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section id="contact" class="py-20 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Contact Info -->
+                <div class="text-white">
+                    <h2 class="text-brand-accent font-bold tracking-wider uppercase mb-2">Get In Touch</h2>
+                    <h3 class="font-heading text-4xl font-bold mb-6">Let's Discuss Your Project</h3>
+                    <p class="text-gray-400 mb-10 leading-relaxed">
+                        Ready to start building? Fill out the form or give us a call to schedule a free on-site consultation and estimate.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-accent">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Phone</h4>
+                                <p class="text-gray-400">(555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-accent">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Email</h4>
+                                <p class="text-gray-400">info@ironwoodgc.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-accent">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Service Area</h4>
+                                <p class="text-gray-400">Greater Metropolitan Area & Surrounding Counties</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                    <form id="quote-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-sm font-bold text-gray-700 mb-1">Full Name</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-bold text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition" placeholder="(555) 123-4567">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-bold text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition" placeholder="john@example.com">
+                        </div>
+
+                        <div>
+                            <label for="service" class="block text-sm font-bold text-gray-700 mb-1">Service Needed</label>
+                            <select id="service" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition bg-white">
+                                <option value="" disabled selected>Select a service...</option>
+                                <option value="kitchen">Kitchen Remodel</option>
+                                <option value="bathroom">Bathroom Remodel</option>
+                                <option value="addition">Home Addition</option>
+                                <option value="commercial">Commercial Project</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-gray-700 mb-1">Project Details</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition" placeholder="Tell us about your project..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-accent hover:bg-amber-600 text-white font-bold py-4 rounded-md shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                            Get Free Quote
+                        </button>
+                    </form>
+                    
+                    <!-- Form Success Message (Hidden by default) -->
+                    <div id="form-success" class="hidden mt-4 p-4 bg-green-50 text-green-700 border border-green-200 rounded-md text-center">
+                        <i class="fa-solid fa-check-circle text-2xl mb-2"></i>
+                        <p class="font-bold">Message Sent!</p>
+                        <p class="text-sm">We'll get back to you within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4 text-white">
+                        <i class="fa-solid fa-helmet-safety text-brand-accent text-2xl"></i>
+                        <span class="font-heading text-xl font-bold uppercase tracking-wide">Ironwood</span>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        Premier general contracting services dedicated to quality craftsmanship and customer satisfaction.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-brand-accent transition">Home</a></li>
+                        <li><a href="#services" class="hover:text-brand-accent transition">Services</a></li>
+                        <li><a href="#about" class="hover:text-brand-accent transition">About Us</a></li>
+                        <li><a href="#testimonials" class="hover:text-brand-accent transition">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 text-center text-xs">
+                <p>&copy; 2026 Ironwood General Contracting. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const links = menu.querySelectorAll('a');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('open');
+            // Toggle Icon
+            if(menu.classList.contains('open')){
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking a link
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('open');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Sticky Navbar effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg', 'bg-white/95');
+                navbar.classList.remove('bg-white/0'); // If you had a transparent start
+            } else {
+                // Keep it consistent for this design, but logic is here for transparent header if needed
+            }
+        });
+
+        // Form Handling (Mock)
+        const form = document.getElementById('quote-form');
+        const successMsg = document.getElementById('form-success');
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            
+            // Simulate sending
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            setTimeout(() => {
+                form.reset();
+                form.style.display = 'none';
+                successMsg.classList.remove('hidden');
+                
+                // Reset after 5 seconds for demo purposes
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                    form.style.display = 'block';
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-75');
+                }, 5000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
+
